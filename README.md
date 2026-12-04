@@ -6,14 +6,14 @@ Sur les réseaux sociaux, des millions de commentaires sont publiés chaque jour
 ToxiGuard attribue à chaque commentaire un **score de toxicité** (6 catégories) servi par une API, pour que les
 modérateurs ne vérifient que les cas douteux. L'objectif du projet est d'industrialiser ce modèle de bout en bout.
 
-## Équipe
+## Équipe et responsabilités
 
-| Membre | Rôle |
-|---|---|
-| Asma | Données, DVC (+ remote) & orchestration Prefect |
-| Farah | Modèle, MLflow (Model Registry) & qualité du code (Poetry, pre-commit, Ruff) |
-| Ranim | API FastAPI (Pydantic), Docker Compose & tests d'intégration |
-| Chaima | CI/CD GitHub Actions + CML & monitoring Evidently |
+| Membre | Rôle | Responsabilités |
+|---|---|---|
+| Asma Jleili | Données & orchestration | Préparation des données, versionnage DVC (+ remote), orchestration du pipeline avec Prefect |
+| Farah Charfeddine | Modèle & qualité du code | Modèle TF-IDF + régression logistique, suivi des expériences et Model Registry MLflow, qualité du code (Poetry, pre-commit, Ruff) |
+| Ranim | API & déploiement | API FastAPI (validation Pydantic), conteneurisation Docker Compose, tests d'intégration |
+| Chaima | CI/CD & monitoring | Pipeline CI/CD GitHub Actions + rapports CML, monitoring de la dérive avec Evidently |
 
 ## Données
 
