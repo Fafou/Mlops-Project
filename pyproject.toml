@@ -21,6 +21,8 @@ pytest = "^8.3"
 ruff = "^0.6"
 pre-commit = "^3.8"
 dvc = "^3.55"
+prefect = "^3.0"
+evidently = "^0.7"
 
 [build-system]
 requires = ["poetry-core"]
