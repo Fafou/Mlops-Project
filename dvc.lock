@@ -1,0 +1,34 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python -m toxiguard.models.train
+    deps:
+    - path: data/raw/train.csv
+      hash: md5
+      md5: 791e42335500c447273a7dc85f58239e
+      size: 68802655
+    - path: src/toxiguard/config.py
+      hash: md5
+      md5: d918bb4fef96f1628d89084623462c8c
+      size: 492
+    - path: src/toxiguard/data/load.py
+      hash: md5
+      md5: eb77ea4dd00a9e043d8ac5895dd4c4f0
+      size: 664
+    - path: src/toxiguard/data/preprocess.py
+      hash: md5
+      md5: d1b0ee118ef3f157bb7e163e534fc79c
+      size: 474
+    - path: src/toxiguard/models/pipeline.py
+      hash: md5
+      md5: 24707a1146bb239166506f43c29b2e1a
+      size: 894
+    - path: src/toxiguard/models/train.py
+      hash: md5
+      md5: bac017c49b5dd1ca9b4b0aa61742a8e0
+      size: 2108
+    outs:
+    - path: models/baseline.joblib
+      hash: md5
+      md5: f52058e48283273579c8d2055a9ddc6a
+      size: 4367209

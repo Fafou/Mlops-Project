@@ -1,0 +1,12 @@
+stages:
+  train:
+    cmd: python -m toxiguard.models.train
+    deps:
+      - data/raw/train.csv
+      - src/toxiguard/config.py
+      - src/toxiguard/data/load.py
+      - src/toxiguard/data/preprocess.py
+      - src/toxiguard/models/pipeline.py
+      - src/toxiguard/models/train.py
+    outs:
+      - models/baseline.joblib
