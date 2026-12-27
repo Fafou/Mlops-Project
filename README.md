@@ -54,13 +54,32 @@ poetry run python -m toxiguard.models.train   # nécessite data/raw/train.csv
 poetry run mlflow ui                           # consulter les expériences
 ```
 
-## Avancement
+## Lancer le projet
 
-| Pilier | Statut |
-|---|---|
-| Dépôt, structure src/, Poetry, pre-commit, Ruff | Fait |
-| Tests unitaires + CI GitHub Actions | Fait |
-| Code du modèle de base + suivi MLflow | Écrit, premier entraînement à lancer |
-| DVC + remote | À faire |
-| API FastAPI + Docker Compose | À faire |
-| Prefect + Evidently (dérive) | À faire |
+```
+git clone https://github.com/Fafou/Mlops-Project.git
+cd Mlops-Project
+poetry install
+dvc pull
+dvc repro
+pytest
+docker compose up -d --build
+```
+
+Note : le stockage DVC est local (PC de développement). Ailleurs, placer train.csv dans data/raw.
+
+API : http://127.0.0.1:8000/docs (predict, predict_batch, health, metrics)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Données + DVC] --> B[Entraînement + MLflow]
+  B --> C[Model Registry]
+  B --> D[API FastAPI + Docker]
+  D --> E[Surveillance Evidently + PSI]
+  E -->|dérive| F[Pipeline Prefect]
+  F --> B
+```
+
+La dérive est simulée pour la démonstration.
