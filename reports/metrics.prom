@@ -1,0 +1,7 @@
+# TYPE toxiguard_psi gauge
+toxiguard_psi{feature="longueur"} 0.0181
+toxiguard_psi{feature="mots"} 0.0139
+toxiguard_psi{feature="score_toxic"} 0.4853
+# TYPE toxiguard_drift_share gauge
+toxiguard_drift_share 0.3333
+# EOF
