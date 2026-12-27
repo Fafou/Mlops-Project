@@ -12,5 +12,4 @@ mlartifacts/
 
 # Modèles et données (versionnés avec DVC, pas avec Git)
 models/*.joblib
-/data/raw/
 /data/processed/
