@@ -1,7 +1,18 @@
 services:
-  api:
+  blue:
     build: .
+    volumes:
+      - ./reports:/app/reports
+  green:
+    build: .
+    volumes:
+      - ./reports:/app/reports
+  proxy:
+    image: nginx:1.27-alpine
     ports:
       - "8000:8000"
     volumes:
-      - ./reports:/app/reports
+      - ./nginx:/etc/nginx/conf.d
+    depends_on:
+      - blue
+      - green
