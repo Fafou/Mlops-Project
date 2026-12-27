@@ -17,3 +17,6 @@ def test_api(monkeypatch):
     assert good.status_code == 200
     assert len(good.json()) == 6
     assert client.post("/predict", json={"text": ""}).status_code == 422
+    batch = client.post("/predict_batch", json={"texts": ["a", "b"]})
+    assert len(batch.json()) == 2
+    assert client.get("/health").status_code == 200

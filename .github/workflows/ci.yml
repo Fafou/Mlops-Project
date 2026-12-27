@@ -21,7 +21,7 @@ jobs:
       - run: pip install poetry
       - run: poetry install
       - run: poetry run ruff check .
-      - run: poetry run pytest -q
+      - run: poetry run pytest -q --cov=toxiguard --cov-fail-under=75      
       - name: Publier les notes (CML)
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
