@@ -1,0 +1,7 @@
+deployments:
+  - name: reentrainement-hebdo
+    entrypoint: src/toxiguard/flows.py:pipeline
+    schedules:
+      - cron: "0 2 * * 1"
+    work_pool:
+      name: toxiguard-pool
