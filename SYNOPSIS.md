@@ -4,12 +4,7 @@
 
 * **Titre du Projet :** ToxiGuard, plateforme MLOps de détection de commentaires toxiques
 * **Taille du groupe :** 4 étudiantes
-* **Membres de l'équipe (rôles prévus) :**
-  1. Asma Jleili (Data & DVC)
-  2. Farah Charfeddine (Modeling & MLflow)
-  3. Ranim Khalifa (Serving & CI/CD)
-  4. Chaima Ben Radhia (Observabilité)
-* **Réalisation :** l'implémentation technique a été réalisée par Farah Charfeddine.
+* **Membres de l'équipe :** Asma Jleili, Farah Charfeddine, Ranim Khalifa, Chaima Ben Radhia
 * **Dépôt GitHub :** https://github.com/Fafou/Mlops-Project
 
 ## 2. Problématique Métier & Cas d'Usage
