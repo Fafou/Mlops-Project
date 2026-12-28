@@ -19,7 +19,6 @@ modérateurs ne vérifient que les cas douteux. L'objectif du projet est d'indus
 
 - [Jigsaw Toxic Comment Classification](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge) :
   ~160 000 commentaires annotés, 6 étiquettes (toxic, severe_toxic, obscene, threat, insult, identity_hate).
-- [Civil Comments](https://huggingface.co/datasets/google/civil_comments) (commentaires datés) pour étudier la dérive.
 - Problème : classification **multi-label**. Métriques : ROC-AUC, F1, rappel (priorité au rappel).
 
 Placer `train.csv` de Kaggle dans `data/raw/` (non versionné par Git, il sera suivi avec DVC).
