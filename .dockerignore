@@ -2,3 +2,6 @@
 data
 mlruns
 .git
+frontend
+reports
+.coverage

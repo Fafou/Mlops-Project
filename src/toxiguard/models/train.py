@@ -4,6 +4,7 @@ Usage : poetry run python -m toxiguard.models.train --max-features 50000 --c 4.0
 """
 
 import argparse
+import json
 
 import joblib
 import mlflow
@@ -11,7 +12,7 @@ import mlflow.sklearn
 from sklearn.metrics import f1_score, recall_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 
-from toxiguard.config import LABELS, MODELS_DIR, RANDOM_STATE
+from toxiguard.config import LABELS, MODELS_DIR, RANDOM_STATE, ROOT_DIR
 from toxiguard.data.load import load_jigsaw
 from toxiguard.models.pipeline import build_pipeline
 
@@ -42,6 +43,12 @@ def main(max_features: int, c: float, threshold: float = 0.5) -> dict:
         MODELS_DIR.mkdir(exist_ok=True)
         joblib.dump(model, MODELS_DIR / "baseline.joblib")
         mlflow.sklearn.log_model(model, "model")
+
+        # lu par l'API (/model/metadata) et par `dvc metrics show`
+        metrics_file = ROOT_DIR / "reports" / "metrics.json"
+        metrics_file.parent.mkdir(exist_ok=True)
+        metrics_file.write_text(json.dumps({k: round(v, 4) for k, v in metrics.items()}, indent=2))
+        mlflow.log_artifact(str(metrics_file))
 
     print(metrics)
     return metrics

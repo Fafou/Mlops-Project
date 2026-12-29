@@ -21,8 +21,30 @@ jobs:
       - run: pip install poetry
       - run: poetry install
       - run: poetry run ruff check .
-      - run: poetry run pytest -q --cov=toxiguard --cov-fail-under=75      
+      - run: poetry run pytest -q --cov=toxiguard --cov-fail-under=75
       - name: Publier les notes (CML)
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: cml comment create reports/metrics.md
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [qualite-et-tests, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire les images (API blue/green + frontend)
+        run: docker compose build

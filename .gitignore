@@ -5,6 +5,8 @@ __pycache__/
 .env
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 
 # MLflow
 mlruns/
@@ -13,3 +15,7 @@ mlartifacts/
 # Modèles et données (versionnés avec DVC, pas avec Git)
 models/*.joblib
 /data/processed/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

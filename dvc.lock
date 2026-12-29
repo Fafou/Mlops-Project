@@ -25,10 +25,10 @@ stages:
       size: 894
     - path: src/toxiguard/models/train.py
       hash: md5
-      md5: bac017c49b5dd1ca9b4b0aa61742a8e0
-      size: 2108
+      md5: 9bcb7cdef84fe9131b332b5b26fca316
+      size: 2399
     outs:
     - path: models/baseline.joblib
       hash: md5
-      md5: f52058e48283273579c8d2055a9ddc6a
+      md5: 910f2efac7c18e5dde2ca4a4c773cb96
       size: 4367209

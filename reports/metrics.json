@@ -1,0 +1,5 @@
+{
+  "roc_auc_macro": 0.9774,
+  "f1_macro": 0.5916,
+  "recall_macro": 0.7642
+}
