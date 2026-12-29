@@ -1,6 +1,6 @@
 # ToxiGuard — détection de commentaires toxiques
 
-Projet du module **MLOps & Industrialisation de l'IA** (2026) — groupe X.
+Projet du module **MLOps & Industrialisation de l'IA** (2026) — groupe ToxiGuard Team.
 
 Sur les réseaux sociaux, des millions de commentaires sont publiés chaque jour et la modération humaine ne suit pas.
 ToxiGuard attribue à chaque commentaire un **score de toxicité** (6 catégories) servi par une API, pour que les
